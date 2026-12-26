@@ -2,9 +2,9 @@
 <html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>General-position rigidity and clique completion at sparse separators · Zirun Nie</title>
-<meta name="description" content="The Dubin–Peled conjecture holds in every dimension on up to d+6 vertices, and without a size bound when the complement is K₃,₄-free. Generic rigidity closure then agrees with clique completion on every edge subset.">
-<meta name="citation_title" content="General-position rigidity and clique completion at sparse separators">
+<title>General-position rigidity and clique completion in dimension four · Zirun Nie</title>
+<meta name="description" content="The Dubin–Peled conjecture holds in dimension four. At the minimum edge count, a constant weak sign on each general-position chamber suffices. Generic rigidity closure equals clique completion on every edge subset.">
+<meta name="citation_title" content="General-position rigidity and clique completion in dimension four">
 <meta name="citation_author" content="Nie, Zirun">
 <meta name="citation_publication_date" content="2026/12/26">
 <meta name="citation_pdf_url" content="https://ghoulrabbit.github.io/rigidity-clique-completion/paper.pdf">
@@ -37,18 +37,18 @@ pre{background:#eff3f1;padding:1rem;white-space:pre-wrap;overflow-wrap:anywhere;
 h1,h2,p,li{overflow-wrap:anywhere}ul{padding-left:1.2em}li{margin:.12em 0}.cite{padding:1.2em;background:#f1f5f3}a{overflow-wrap:anywhere}</style>
 </head>
 <body><main>
-<header><p class="series"><a href="https://ghoulrabbit.github.io/">Research preprints</a> · Version 1.0</p>
-<h1>General-position rigidity and clique completion at sparse separators</h1>
+<header><p class="series"><a href="https://ghoulrabbit.github.io/">Research preprints</a> · Version 2.0</p>
+<h1>General-position rigidity and clique completion in dimension four</h1>
 <p>Zirun Nie · Qiuzhen College, Tsinghua University · 26 December 2026</p></header>
-<nav><a href="paper.pdf">Read the PDF</a><a href="paper.tex">Source</a><a href="https://github.com/GhoulRabbit/rigidity-clique-completion/tree/v1.0">Version 1.0</a><a href="https://github.com/GhoulRabbit/rigidity-clique-completion">Repository</a></nav>
-<p>The Dubin–Peled conjecture holds in every dimension on up to d+6 vertices, and without a size bound when the complement is K₃,₄-free. Generic rigidity closure then agrees with clique completion on every edge subset.</p>
+<nav><a href="paper.pdf">Read the PDF</a><a href="paper.tex">Source</a><a href="https://github.com/GhoulRabbit/rigidity-clique-completion/tree/v2.0">Version 2.0</a><a href="https://github.com/GhoulRabbit/rigidity-clique-completion">Repository</a></nav>
+<p>The Dubin–Peled conjecture holds in dimension four. At the minimum edge count, a constant weak sign on each general-position chamber suffices. Generic rigidity closure equals clique completion on every edge subset.</p>
 <h2>Original problem</h2>
 <p><a href="https://arxiv.org/pdf/2612.01128v2#page=4">Dubin and Peled, conjecture after Theorem 1.5</a></p>
-<p>Does infinitesimal rigidity in every general position at the minimum edge count imply weak saturation by cliques?</p><p>In dimension d ≥ 2 consider a graph with dn − d(d+1)/2 edges rigid at every general-position placement. For A contained in the edge set, generic rigidity closure equals K_(d+2) completion if, on every d-set disjoint from a copy of K₃,₄ in the graph complement, the pairs missing from A form at most one cycle and that cycle is odd. Taking A to be the full edge set proves weak saturation, in particular in dimension four when the complement contains no disjoint K₃,₄ and 4-cycle.</p>
-<section lang="zh"><h2>一般位置刚性与稀疏分隔集上的团补边</h2><p>边数最少且在每个一般位置都无穷小刚性的图是否一定弱饱和？任意维数上，顶点至多 d+6 或补图不含 K₃,₄ 时成立，且每个边子集的泛刚性闭包都等于团补边闭包。四维时只需排除补图中互不相交的 K₃,₄ 与四圈。</p></section>
+<p>Does infinitesimal rigidity in every general position at the minimum edge count imply weak saturation by cliques?</p><p>In dimension four, every graph with 4n − 10 edges that is infinitesimally rigid at every general-position placement is K₆-weakly saturated. A generic rigidity basis has this property exactly when its pure condition never changes sign within a chamber. For any d ≥ 2, the same conclusions hold on up to d+6 vertices and when the complement contains no K₃,₄. Theorem 1.2 gives a more general incidence-matrix criterion.</p><p><a href="https://github.com/GhoulRabbit/rigidity-clique-completion/tree/v1.0">First edition</a> · <a href="https://github.com/GhoulRabbit/rigidity-clique-completion/blob/v2.0/README.md">Scope of verification</a></p>
+<section lang="zh"><h2>四维一般位置刚性与团补边</h2><p>在四维，一张有 4n−10 条边的图只要在每个一般位置都无穷小刚性，就能逐步补齐只差一条边的六点团，直至得到完全图。每个边子集的泛刚性闭包都恰好等于按这条规则能补出的边集。任意维数下还处理了顶点不超过 d+6、补图不含 K₃,₄ 等情形。</p></section>
 <h2>Citation</h2>
-<p class="cite">Zirun Nie. General-position rigidity and clique completion at sparse separators. Preprint, version 1.0, 26 December 2026. https://github.com/GhoulRabbit/rigidity-clique-completion/tree/v1.0</p>
+<p class="cite">Zirun Nie. General-position rigidity and clique completion in dimension four. Preprint, version 2.0, 26 December 2026. https://github.com/GhoulRabbit/rigidity-clique-completion/tree/v2.0</p>
 <p><a href="CITATION.cff">Citation file</a> · <a href="SHA256SUMS">File checksums</a></p>
-<h2>Finite checks</h2><ul><li><a href="six_edges.py">six_edges.py</a></li><li><a href="six_edges.txt">six_edges.txt</a></li></ul>
-<footer><a href="https://github.com/GhoulRabbit/rigidity-clique-completion/blob/v1.0/README.md">Notes and verification</a> · <a href="https://ghoulrabbit.github.io/zh/">论文总目</a></footer>
+
+<footer><a href="https://github.com/GhoulRabbit/rigidity-clique-completion/blob/v2.0/README.md">Notes and verification</a> · <a href="https://ghoulrabbit.github.io/zh/">论文总目</a></footer>
 </main></body></html>

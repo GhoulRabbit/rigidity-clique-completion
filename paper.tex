@@ -25,17 +25,17 @@
 \newcommand{\bs}{\setminus}
 \newcommand{\cost}{\binom{d+1}{2}}
 \newcommand{\cyc}{\mathcal D}
-\hypersetup{pdftitle={General-position rigidity and clique completion at sparse separators},pdfauthor={Zirun Nie},pdflang={en}}
+\hypersetup{pdftitle={General-position rigidity and clique completion in dimension four},pdfauthor={Zirun Nie},pdflang={en}}
 \begin{document}
 \begin{center}
-{\fontsize{18bp}{22bp}\selectfont\bfseries General-position rigidity and clique completion\\ at sparse separators\par}
+{\fontsize{18bp}{22bp}\selectfont\bfseries General-position rigidity and clique completion\\ in dimension four\par}
 \vspace{6pt}{\large Zirun Nie\par}
 {\small Qiuzhen College, Tsinghua University\par}
-\vspace{3pt}Version 1.0, 26 December 2026
+\vspace{3pt}Version 2.0, 26 December 2026
 \end{center}
 
 \noindent\textbf{Abstract.}
-We prove the Dubin--Peled conjecture on at most $d+6$ vertices in every dimension $d$. More generally, it holds if on every set of $d$ vertices disjoint from a copy of $K_{3,4}$ in the complement, the missing pairs form a forest with at most one additional edge, and any cycle is odd. In particular for $d=4$ it suffices to exclude disjoint copies of $K_{3,4}$ and $C_4$ in the complement. The proof identifies the support of a generic rigidity row under vertex reductions and at separators. Its remaining six-vertex obstruction is ruled out by comparing the signs of two determinants of binary quadratic forms.
+We prove the Dubin--Peled conjecture in dimension four. A graph with $4n-10$ edges that is infinitesimally rigid at every real general-position placement is $K_6$-weakly saturated. It suffices that its rigidity determinant have no change of sign within any general-position chamber. On every edge subset, generic rigidity closure agrees with clique completion. The first ambiguity in the separator determinant occurs when two perfect matchings have the same vertex degrees. We separate the corresponding products by sign changes on the two sides and control cancellation in row expansions by restricting the squared-length map to a flat simplex. The proof also gives results in arbitrary dimension, including the full range $n\le d+6$.
 
 \section{Rigidity and clique completion}
 
@@ -50,28 +50,42 @@ At a placement $x:V\to\R^d$, the rigidity row for $ij$ has $x_i-x_j$ at $i$, $x_
 Kalai \cite{Kalai} proved that weak saturation implies infinitesimal rigidity at every general-position placement. Dubin and Peled \cite[Theorem~1.5 and the conjecture following it]{DP} proved the converse at the minimum edge count for $d=2$ and asked for every $d\ge3$.
 
 
-For $A\subseteq E$ put $\cyc=K_V\bs A$. Say that $(G,A)$ satisfies the \emph{cycle condition} if for every pair of disjoint sets $X,Y$ of sizes three and four with all cross edges missing from $G$, the graph induced by $\cyc$ on each $d$-set disjoint from $X\cup Y$ has at most one cycle, which must be odd. Throughout, subgraphs such as $K_{3,4}$ need not be induced.
+By a \emph{generic basis} we mean a generically rigid graph with $\rho(n)$ edges. In particular, each pair has a unique row expansion in its edges at a generic placement. The pure condition $P_G$ of a generic basis is the polynomial of White and Whiteley \cite{WW} detecting rank loss. We give a coordinate description below. Call the basis \emph{sign coherent} if $P_G$ does not take both strict signs on any connected component of the real general-position locus. We allow zeros.
 
 \begin{theorem}\label{th:main}
-Suppose $|E|=\rho(n)$ and $G$ is infinitesimally rigid at every general-position placement in $\R^d$. If $(G,E)$ satisfies the cycle condition, then $G$ is $K_{d+2}$-weakly saturated. More precisely, for every $A\subseteq E$ for which $(G,A)$ satisfies the cycle condition,
+Let $2\le d\le4$ and let $G$ be a generic basis in dimension $d$. The following are equivalent.
+\begin{enumerate}
+\item $G$ is $K_{d+2}$-weakly saturated.
+\item $G$ is infinitesimally rigid at every real general-position placement.
+\item $G$ is sign coherent.
+\end{enumerate}
+Under these conditions every $A\subseteq E$ satisfies
 \begin{equation}\label{eq:closure}
- \cl_d(A)=\sat(A).
+                 \cl_d(A)=\sat(A).
 \end{equation}
 \end{theorem}
 
-\begin{corollary}
-If the complement of $G$ contains no $K_{3,4}$, then \eqref{eq:closure} holds for every $A\subseteq E$. The same is true without any complement restriction for $d+1\le n\le d+6$. In dimension four weak saturation follows whenever the complement omits $K_{3,4}\sqcup C_4$.
-\end{corollary}
-\begin{proof}
-The cycle condition requires at least $d+7$ vertices to fail. On four vertices a failure requires a four-cycle, since even two distinct triangles on four vertices contain a four-cycle in their union.
-\end{proof}
+A public proof plan \cite{Plan} treats the three-dimensional branch through projective changes at separators and proposes the assertion for all subsets. A separate discussion \cite{Small} considers $n\le d+3$ in every dimension. In dimension four, stretching four coordinate axes multiplies the three matching products by the very same factor
+\[
+  (\lambda_1\lambda_2)(\lambda_3\lambda_4)
+  =(\lambda_1\lambda_3)(\lambda_2\lambda_4)
+  =(\lambda_1\lambda_4)(\lambda_2\lambda_3).
+\]
+This affects both the choice of the two smaller bases at a separator and the question of which original edges are actually needed to generate a pair. We address the first difficulty by allowing zeros in the induction hypothesis. This lets us pass to a leading coefficient. To address the second we use a wall on which one coefficient has a pole and an entire collection of other coefficients stay finite and nonzero.
 
-A public proof plan for dimension three \cite{Plan} proposes the edge-subset assertion and a projective separator argument. A separate discussion \cite{Small} treats $n\le d+3$ in all dimensions. In dimension four the three products of diagonal edge multipliers belonging to perfect matchings of four vertices coincide. We control these collisions for a cut with three vertices on either side by varying the directions of the rows of a two-dimensional Gale transform. This gives the additional case $n=d+6$, even when the missing pairs on the separating set have many cycles.
+Here is a dimension-independent form of the result. For a graph $D$ write $I(D)$ for its unsigned vertex-edge incidence matrix over $\R$. Call $D$ admissible if it has at most four nonisolated vertices or
+\[
+                    \dim\ker I(D)\le1 .
+\]
+Both alternatives are inherited by subgraphs. In particular every forest with one extra edge is admissible, regardless of the parity of the resulting cycle.
 
-A generically rigid graph on at least $d+1$ vertices is $d$-connected. Indeed, along a cut of size at most $d-1$ one can fix one side and rotate the other about an affine $(d-2)$-flat through the cut. A cross distance has nonzero derivative if the flat is chosen so that it and the two endpoints span $\R^d$, possible by general position.
+\begin{theorem}\label{th:large}
+Let $d\ge2$, let $G$ be a sign coherent generic basis, and let $A\subseteq E$. Suppose that whenever $G$ has disjoint vertex sets $X,Y$ of sizes three and four with all cross edges missing, the graph $(S,K_S\bs A)$ is admissible for every $d$-set $S$ disjoint from $X\cup Y$. Then $G$ is $K_{d+2}$-weakly saturated and \eqref{eq:closure} holds.
+\end{theorem}
 
-\section{Projective rows and connectivity}
+Taking $A=E$ gives a test for weak saturation. If the complement of $G$ contains no $K_{3,4}$, the conclusion holds for every $A$. This includes all $n\le d+6$. The hypothesis is automatic for $d\le4$, so the theorem gives the implication from (3) to (1) in Theorem~\ref{th:main}. Kalai's theorem and continuity give the other two implications.
 
+\section{Coordinates and pure conditions}
 
 Use a nonzero homogeneous representative $p_i\in\R^{d+1}$ at each vertex. General position now means that every $d+1$ representatives are linearly independent. In the direct sum
 \[
@@ -91,6 +105,38 @@ The complete graph has rank $\rho(n)$ at every such placement. For example, on $
 \]
 Every clique completion therefore preserves the row span, proving Kalai's implication in our case as well as $\sat(A)\subseteq\cl_d(A)$.
 
+
+\subsection{A reference basis}
+
+For any $d$-set $S$ in a general-position configuration, put $p_s=e_s$ for $s\in S$, and write $p_i=(x_i,1)$ outside $S$. Use the reference basis
+\[
+                R_S=K_S\cup\{si:s\in S,\ i\notin S\}.
+\]
+Its independence follows by examining the blocks outside $S$ first. The coordinates of rows outside $R_S$ in this basis are polynomial. Indeed with $u=x_j-x_i$ we have
+\begin{equation}\label{eq:xy}
+  r_{ij}=\sum_{s\in S}u_s(r_{is}-r_{js})+
+             \sum_{st\in K_S}u_su_t r_{st}.
+\end{equation}
+Here $st$ is an unordered pair. The formula follows from the relation on $S\cup\{i,j\}$.
+
+For a graph $H$ of the reference size write $D_H$ for the determinant of its rows in this basis, in fixed orders. It is zero identically if $H$ is generically dependent. More generally, for any two sets $H,B$ of $\rho(n)$ pairs, $B$ a generic basis, their determinant ratio in affine coordinates is $\pm P_H/P_B$. This follows by appending the same tie-down rows and canceling their factor in the pure condition formula \cite[\S2]{DP}. Thus exchanging $k$ edges of $B$ for $k$ pairs gives, up to sign, a $k$-row minor of the expansion coefficients with denominator $P_B$.
+
+Changing reference bases in a neighborhood where both have full rank simply multiplies the determinant by a continuous nonzero factor. The same holds for any continuous local choice of projective normalization, by \eqref{eq:transform}. Thus sign coherence can be tested locally on the normalized configurations using $D_H$. Conversely, a local test suffices since a nonzero polynomial has dense nonzero locus, and its local weak sign is constant on connected open sets where it passes the test. The normalized configurations describe all general-position configurations up to the transformations above, with local continuous choices in both directions.
+
+We will use two consequences of the atom theorems of Dubin and Peled \cite[Theorems~1.3 and 1.4]{DP}. A weakly saturated generic basis $B$ has a family of distinct $(d+1)$-sets $\mathcal A(B)$, its atoms, which determines $B$, and
+\begin{equation}\label{eq:factor}
+      P_B=\pm\prod_{Z\in\mathcal A(B)}[Z],
+      \qquad |\{Z\in\mathcal A(B):v\in Z\}|=\deg_B(v)-d+1 ,
+\end{equation}
+where $[Z]$ is the affine simplex determinant. In normalized coordinates $D_B$ is, up to a nonzero constant, the product of the same homogeneous brackets with $p_s=e_s$ and $p_i=(x_i,1)$. Indeed the reference basis is weakly saturated with atoms $S\cup\{i\}$, as follows by successively removing one outside vertex. The transformation factors of the ratio of the two bracket products agree with those of the row determinant ratio by \eqref{eq:transform} and \eqref{eq:factor}. Each reference bracket is constant after normalization.
+
+All normalized brackets except $[S\cup\{i\}]$ remain distinct irreducible polynomials up to scalars. After dropping the shared coordinate directions present in $Z$, they are simplex determinants of the remaining points in the remaining coordinates. Subtracting one point turns each into a generic determinant. The sets of finite points and of retained coordinates can both be read off from the variables occurring. In particular, two different weakly saturated bases on the same side, agreeing off $K_S$, have different sets of nonconstant bracket factors. Indeed each outside vertex has the same degree in the two graphs, so the multiplicities in \eqref{eq:factor} would also recover the constant brackets from the nonconstant ones. Atom reconstruction would then give the same graph.
+
+
+\subsection{Connectivity and changes of sign}
+
+A generically rigid graph on at least $d+1$ vertices is $d$-connected. Indeed, along a cut of size at most $d-1$ one can fix one side and rotate the other about an affine $(d-2)$-flat through the cut. A cross distance has nonzero derivative if the flat is chosen so that it and the two endpoints span $\R^d$, possible by general position.
+
 \begin{lemma}\label{lem:conn}
 Let $H$ on $n\ge d+2$ vertices be infinitesimally rigid at every general-position placement in $\R^d$. If $H$ is $(d+1)$-connected then deletion of any one edge leaves a generically rigid graph.
 \end{lemma}
@@ -106,247 +152,288 @@ because the diagonal term at $u$ vanishes modulo $p_u$. Its $ij$ coefficient is 
 \end{proof}
 
 
-Call a graph with $\rho(n)$ edges satisfying the general-position rank condition a \emph{basis} in the remainder of the paper. At a generic placement the support of a pair is the set of original edges with nonzero coefficients in its unique row expansion in this basis. A subset spans the pair precisely when it contains the support. In the following reductions the assertion for a graph always concerns every subset satisfying the cycle condition with that graph. To use it on a smaller basis $B$ on $U$, we take the available edges from $A\cap B$ together with any edges already constructed. Whenever $G[U]$ is contained in $B$, the complement of this available set is contained in $\cyc[U]$, and every biclique missing from $B$ is missing from $G$. We may therefore construct any row whose support in $B$ is contained in the available set.
-
-\begin{lemma}\label{lem:one}
-Let $v$ have degree $d$ in a basis $G$ on $n\ge d+2$ vertices. Then $G-v$ is a basis. If \eqref{eq:closure} holds for $G-v$, it holds for $G$.
+\begin{lemma}\label{lem:degree}
+A sign coherent generic basis on at least $d+2$ vertices has a separator of size $d$.
 \end{lemma}
 
 \begin{proof}
-Every general-position placement of the remaining vertices extends by choosing $v$ off finitely many hyperplanes. Independence and the edge count give the first assertion. Fix an admissible subset $A$ and a target in $\cl_d(A)$. For pairs avoiding $v$, the original expansion uses only the smaller basis and the assertion follows with $A\cap K_{V\bs\{v\}}$.
+Suppose the graph is $(d+1)$-connected. As in Lemma~\ref{lem:conn}, take a general-position placement with a positive semidefinite stress matrix $\Omega$ of rank $n-d-1$. Passing to affine coordinates preserves these properties by diagonal congruence. Thus the kernel of $\Omega$ consists of the values of affine functions on the placement $x$.
 
-For a missing pair $va$ let $S$ be the neighbors of $v$ and put $X=S\cup\{a\}$. In homogeneous coordinates write $p_v=\sum_{i\in X}z_i p_i$. The dependence on $\{v\}\cup X$ gives
+The map of squared edge lengths takes values in a closed half-space with $x$ mapping to the boundary, since for any placement matrix $Y$ with rows $y_i$,
 \[
- z_a r_{va}=-\sum_{i\in S}z_i r_{vi}
-       +\sum_{ij\in K_X} z_i z_j r_{ij}.
+   -\sum_{ij\in E}\Omega_{ij}\|y_i-y_j\|^2
+          =\operatorname{tr}(Y^{\mathsf T}\Omega Y)\ge0.
 \]
-All $d$ edges at $v$ occur in the support. Expand the final sum in the smaller basis. Every edge in any one of those expansions occurs in the generic support of $va$, because the distinct monomials $z_i z_j$ are linearly independent as functions of the freely varying representative $p_v$. General position removes only finitely many hyperplanes. Nonvanishing at some such placement implies generic nonvanishing by the rank of the basis with the corresponding row exchanged. The available edges of $A$ in the smaller basis therefore contain the support of each row in $K_X$. By hypothesis they generate $K_X$, which with the $d$ edges at $v$ generates $va$.
+The functional is nonzero since a diagonal matrix annihilating the all-ones vector vanishes. Any placement with the same edge lengths as $x$ has every coordinate column in the kernel of $\Omega$, hence is an affine image of $x$.
+
+In fact this image is congruent to $x$. If a symmetric matrix $M$ satisfies
+$(x_i-x_j)^{\mathsf T}M(x_i-x_j)=0$ on every edge, put $w_i=x_i^{\mathsf T}Mx_i$. Expanding at vertex $i$ and using $\Omega x=0$ and $\Omega\mathbf 1=0$ gives $\Omega w=0$. Thus $w_i=\ell(x_i)$ for some affine function $\ell$. On each edge,
+\[
+                  (2Mx_i-\nabla\ell)^{\mathsf T}(x_j-x_i)=0 .
+\]
+The neighbors span all directions at $i$, so $2Mx_i=\nabla\ell$ everywhere and $M=0$. Apply this to $M=L^{\mathsf T}L-I$ for the linear part $L$ of the affine image.
+
+Fix the Euclidean motions locally by placing the first vertex at the origin and putting the next $d$ difference vectors in triangular form with positive diagonal. The squared-length map is now a smooth map between spaces of dimension $\rho(n)$. Its Jacobian determinant differs locally from $P_G$ by a continuous nonvanishing factor, by adjoining a smooth basis of trivial motions and using a reference basis as above. The point $x$ in this slice is isolated in its fiber. On a small ball about it the local Brouwer degree at its image is zero, since a nearby point on the other side of the supporting hyperplane has empty fiber. Here we take the target neighborhood disjoint from the image of the boundary of the ball.
+
+Generic rigidity gives regular points arbitrarily near $x$. By local inversion and Sard's theorem we can choose a regular value in the target neighborhood with a preimage inside the ball. The signed count there is zero, so two preimages have opposite Jacobian signs. The ball can be chosen within a single general-position chamber, contradicting sign coherence.
 \end{proof}
 
-\section{Removing two adjacent vertices with common neighbors}
+\section{Row coefficients at a flat simplex}\label{sec:wall}
 
-Suppose a basis $G$ contains adjacent vertices $x,y$ whose remaining neighbors are the same $d$ vertices $S$. Put $U=V\bs\{x,y\}$, assume $|U|\ge d+1$ and write $H=E\cap K_U$. There are $2d+1$ edges outside $H$, so
-\[
- |H|=\rho(|U|)-1.
-\]
-The missing edge to supply to $H$ need not be evident from the edge count. For example, let $d\ge3$ and take $U$ to be $S=\{1,\ldots,d\}$ together with $a,b,c$. Take all pairs of $U$ except $12,13,3a,3b$. The two missing pairs on $S$ play different roles. The clique on $U\bs\{3\}$ first supplies $12$. The vertices $x,y$ then supply $13$ using $S$. Vertex $3$ now has $d$ neighbors on $U$, enough to finish the clique there. The graph on $U$ augmented by $12$ alone still has a vertex of degree $d-1$. We prove that a unique choice of the missing edge works in general.
+Let $B$ be a weakly saturated generic basis. Write $c_{fg}$ for the coefficient of $r_g$ in $r_f$ in this basis, with $g\in B$. When we discuss poles, we take the usual affine representatives. The following lemma gives a way to distinguish products of coefficients even when their degrees at all vertices agree.
 
-\subsection{The missing row}
-
-Fix any general-position placement of $U$ and choose projective coordinates with $p_s=e_s$ for $s\in S=\{1,\ldots,d\}$, the first $d$ coordinate vectors. All points outside $S$ are finite in this chart. Write
-\[
- p_x=(b,1),\qquad p_y=(b+u,1),\qquad b,u\in\R^d .
-\]
-The relation $p_x-p_y+\sum_{s\in S}u_s p_s=0$ gives
-\begin{equation}\label{eq:xy}
- r_{xy}=\sum_{s\in S}u_s(r_{xs}-r_{ys})+
-               \sum_{ij\in K_S} u_i u_j r_{ij}.
-\end{equation}
-Let $Q$ be the span of the complete graph rows on $U$ modulo the rows of $H$. These latter rows are independent by extending the placement and using the hypothesis on $G$. Thus $Q$ has dimension one. Choose a coordinate on $Q$ and write $c_{ij}$ for the image of $r_{ij}$, $ij\in K_S$. At any general-position extension the $2d$ rows from $x,y$ to $S$ are independent modulo all rows on $U$, by their blocks at $x,y$. Hence \eqref{eq:xy} gives the exact rank test
-\begin{equation}\label{eq:q}
- \text{$G$ is rigid}\quad\Longleftrightarrow\quad
- q(u)=\sum_{ij\in K_S} c_{ij}u_i u_j\ne0 .
-\end{equation}
-
-\begin{lemma}\label{lem:bad}
-For the fixed placement of $U$, there are finitely many linear subspaces of $\R^d$ of codimension two such that every $u$ off their union with all coordinates nonzero admits a choice of $b$ giving a general-position extension.
+\begin{lemma}\label{lem:wall}
+If $f\notin B$ and $c_{fg}$ is nonzero, then it has a simple pole on an atom wall $[Z]=0$. At a generic point of that wall, for each pair $b$ with $c_{bg}=0$ identically, all the nonzero coefficients in the expansion of $r_b$ are finite and nonzero.
 \end{lemma}
-\begin{proof}
-A test involving exactly one new point rules out only a proper affine hyperplane of $b$. For a test involving both, suppose the other $d-1$ points consist of $s$ points of $S$ and $m=d-1-s$ old finite points. Quotient out the $s$ points at infinity by dropping their coordinate positions. The remaining coordinate set $J$ has $m+1$ elements. For $m=0$ the test simply requires the single remaining coordinate of $u$ to be nonzero.
 
-For $m\ge1$ the old finite points project to $m$ affinely independent points in $\R^{m+1}$, by general position. Their differences span a space $L$ of dimension $m-1$. The condition $u_J\in L$ excludes a subspace of codimension two in $u$. Otherwise, fixing one old projected point $w$, the test requires
+\begin{proof}
+Up to sign $c_{fg}=P_{B-g+f}/P_B$. If it had no pole, \eqref{eq:factor} and equality of the total degrees $d(n-d)$ of the two pure conditions would make it a nonzero constant. Under an affine-chart change induced by a projective transformation with last coordinate functional $L$, the coefficient changes by $t_f/t_g$ in \eqref{eq:transform}, where $\gamma_i=1/L(p_i)$. This ratio varies with $L$ for distinct pairs at a generic placement. Hence there is a pole, necessarily simple.
+
+Take a real generic point of such a wall, with all other brackets nonzero. Such points are dense in the wall since the flat simplex may be parametrized by $d$ independent points and affine coordinates of the last point in their span. The numerator $P_{B-g+f}$ does not vanish there, so $B-g$ has independent rows.
+
+We claim that the squared-length map of $B-g$, restricted to this wall, has rank $\rho(n)-1$. The determinant $P_B$ vanishes simply, so the rank of the full $B$ at this point is $\rho(n)-1$ and the rows of $B-g$ span those of $B$. It suffices to prove that every infinitesimal motion of $B$ tangent to the wall is trivial.
+
+Follow any clique completion sequence for $B$. At a step adding $ij$, the relation on the $d+2$ vertices of the witness gives zero first variation of the missing distance unless the simplex omitting $i$ or the simplex omitting $j$ is $Z$. In that exceptional case all pairs of $Z$ already have zero first variation. The $d$ independent points of $Z$ span a hyperplane and their velocities agree with some infinitesimal Euclidean motion. Subtract it. The remaining point of $Z$ can move only normally to the hyperplane, and tangency to $[Z]=0$ kills this normal component. The last point of the witness is off the hyperplane and has $d$ known distances to independent points of $Z$, so it too has zero velocity after the subtraction. This proves the next step. At the end every pair has zero first variation, giving only trivial motions as claimed.
+
+Let $y$ denote the squared lengths of $B-g$. These $\rho(n)-1$ functions are algebraically independent even on the wall, by the rank just proved. If $c_{bg}=0$ then the squared distance $z$ of $b$ is algebraic over $\R(y)$. Indeed adjoining $z$ leaves the generic differential rank unchanged, which in characteristic zero is the transcendence degree. Equivalently one may extend algebraically independent functions to a transcendence basis and differentiate in the resulting separable extension. Differentiating the minimal polynomial of $z$ shows that each coefficient in
 \[
- b_J-w\notin L+\langle u_J\rangle,
+                  dz=\sum_{h\in B-g}c_{bh}\,dy_h
 \]
-excluding a proper hyperplane of $b$. All tests can therefore be met simultaneously.
+is algebraic over $\R(y)$. Any nonzero such function has order zero along the wall. To see this, clear denominators in its minimal polynomial. The leading and constant coefficients remain nonzero at a generic point of the wall by algebraic independence of $y$. A pole or a zero would leave a single term of strictly least order. This proves the lemma.
 \end{proof}
 
-\begin{lemma}\label{lem:quad}
-A real quadratic form $q(u)=\sum_{i<j} c_{ij}u_i u_j$ with at least two nonzero terms has a zero with all coordinates nonzero outside any prescribed finite union of linear subspaces of codimension at least two.
-\end{lemma}
-\begin{proof}
-Choose an index $i$ belonging to one nonzero term and absent from another. Write $q=u_i A+B$ with $A,B$ nonzero polynomials in the remaining coordinates. Project the excluded subspaces by dropping coordinate $i$. Their projections have dimension at most $d-2$ in $\R^{d-1}$. Choose the remaining coordinates nonzero outside these projections and off $AB=0$. The value $u_i=-B/A$ meets all requirements.
-\end{proof}
+Here is the form in which we use the lemma. In a product of nonzero coefficients suppose that a factor $c_{fg}$ has $f\notin B$, and every other source row in the product avoids $g$, meaning that its coefficient at $g$ is identically zero. If every source in a second product also avoids $g$, the two products cannot be proportional. The pole of the first factor distinguishes them. This applies also when the two products have identical vertex degrees. If their quotient is invariant under the transformations \eqref{eq:transform}, it remains nonconstant after the normalization at $S$.
 
-\begin{proposition}\label{prop:unique}
-There is a unique edge $g\in K_S\bs H$ such that $B=H\cup\{g\}$ is generically rigid on $U$. In fact $B$ is a basis at every general-position placement.
-\end{proposition}
-\begin{proof}
-At a generic placement of $U$ at least one $c_{ij}$ is nonzero by \eqref{eq:q}. If two were nonzero, Lemmas~\ref{lem:quad} and~\ref{lem:bad} would give a general-position extension violating rigidity. Thus exactly one, say $c_g$, is nonzero. For every $f\in K_S\bs\{g\}$ the graph $H\cup\{f\}$ has deficient generic rank and hence deficient rank everywhere. At an arbitrary general-position placement $H$ still has independent rows, so all those $c_f$ still vanish. Equation~\eqref{eq:q} then forces $c_g\ne0$.
-\end{proof}
 
-\subsection{Supports after removing the pair}
+\section{The determinant at a separator}\label{sec:cut}
 
-\begin{proposition}\label{prop:transfer}
-If \eqref{eq:closure} holds for $B$, it holds for $G$.
-\end{proposition}
-\begin{proof}
-Fix $A\subseteq E$ as in the theorem. If $A=E$ the following argument gives saturation directly. For each $f\in K_S\bs\{g\}$ the expansion of $r_f$ in $B$ uses only $H$ by Proposition~\ref{prop:unique}. Let $D_f\subseteq H$ denote its support, allowing $D_f=\{f\}$ for $f\in H$. Starting from $E$, the hypothesis generates these $f$ from $H$. The clique on $S\cup\{x,y\}$ then generates $g$, after which $B$ generates $K_U$. Each remaining cross edge completes a clique with $S$.
-
-For general $A$, take a target whose support in $G$ lies in $A$. At each use of the hypothesis on $B$ below we keep all of $H\cap A$ available, so the complement condition is inherited. Now the pairs in $S\cup\{x,y\}$ outside $U$ are already edges. Consider a pair $a\in K_U$ and expand it in $B$ as
+Suppose a graph of size $\rho(n)$ has a separation into $U_1,U_2$ meeting at $S$ of size $d$. Both interiors $U_i\bs S$ are nonempty and there are no cross edges. Put
 \[
- r_a=\sum_{h\in H} b_h r_h + b_g r_g .
+ H_i=E\cap K_{U_i},\quad F=K_S\bs E,\quad
+ J_i=H_i\cup K_S,\quad k_i=|J_i|-\rho(|U_i|).
 \]
-If $b_g=0$, the expansion is unchanged in $G$ and $H\cap A$ generates $a$. Otherwise let $g=ij$ and substitute for $r_g$ from \eqref{eq:xy}, expanding each other $r_f$ on $S$ in $H$. All $2d+1$ original rows incident with $x$ or $y$ occur with nonzero coefficients. Writing $a_{fh}$ for the coefficient of $r_h$ in the expansion of $r_f$, the coefficient on $h\in H$, multiplied by $u_i u_j$, is
-\begin{equation}\label{eq:no}
- b_h u_i u_j-b_g\sum_{f=kl\in K_S\bs\{g\}}a_{fh}u_k u_l .
-\end{equation}
-All displayed monomials are distinct. Hold the generic old placement fixed and vary $u$ as in Lemma~\ref{lem:bad}. If $b_h\ne0$ or any $a_{fh}\ne0$, this coefficient is nonzero at some extension and therefore generically. Indeed, exchanging $h$ for $a$ gives full rank at that extension, which persists generically. Projective normalization preserves support by \eqref{eq:transform}.
+Then $k_1+k_2=|F|$. When $G$ is a generic basis, each $J_i$ spans its side and both $k_i$ are nonnegative. Indeed in the reference coordinates the side rows are supported on $K_S$ and the private reference edges of the side, and their projections must span all private coordinates.
 
-Consequently the support of $a$ contains each $D_f$ and every $h$ with $b_h\ne0$. Thus $H\cap A$ generates all $f\ne g$ on $S$. Using the available edges at $x,y$ gives $g$, after which $(H\cap A)\cup\{g\}$ generates $a$.
-
-It remains to handle a cross pair $xz$ with $z\in U\bs S$, the case of $yz$ following by symmetry. Put $p_z=(b+v,1)$. At fixed old placement $u$ and $v$ vary independently over an open set, since $b$ and $u$ do. A second use of the simplex relation gives
-\[
- r_{xz}=\sum_{s\in S}v_s(r_{xs}-r_{zs})+\sum_{kl\in K_S}v_kv_l r_{kl}.
-\]
-Keep the $r_{xs}$ terms and expand the rows on $U$ in $B$, obtaining coefficients $\beta_h(v)$, $h\in B$. In particular
-\[
- \beta_g(v)=v_i v_j-\sum_{s\in S}v_s a_{zs,g}
-\]
-is a nonzero polynomial, where $a_{zs,h}$ denotes the coefficient of $r_h$ in $r_{zs}$. For each $h\in H$, the linear part of $\beta_h$ is $-\sum_s v_s a_{zs,h}$.
-
-Substitution of $r_g$ from \eqref{eq:xy} now yields precisely \eqref{eq:no} with $b_h,b_g$ replaced by $\beta_h(v),\beta_g(v)$. The monomials in $u$ are independent over the polynomial ring in $v$. Hence every $D_f$ occurs in the generic support, as does each $h\in H$ used by any $r_{zs}$. All edges incident with the removed pair occur too. After multiplication by $u_i u_j$ their coefficients are
-\[
- \beta_g(v),\qquad \beta_g(v)u_s,\qquad
- v_s u_i u_j-\beta_g(v)u_s
-\]
-for $xy,ys,xs$ respectively. The two terms of the last expression have different degrees in $u$, so none of these polynomials vanishes identically. As before, nonvanishing on some general-position extension gives generic nonvanishing.
-
-Keeping $H\cap A$ available, we obtain the pairs of $S$ other than $g$, then $g$, then all $zs$ using the hypothesis on $B$. The clique on $S\cup\{x,z\}$ now produces $xz$.
-\end{proof}
-
-
-
-\section{The determinant at a separator}
-
-Suppose that $G$ is a basis with a separation into $U_1,U_2$ meeting at a set $S$ of size $d$. Both interiors $U_i\bs S$ are nonempty, with no cross edges between them. Write $H_i=E\cap K_{U_i}$, $F=K_S\bs E$, and $J_i=H_i\cup K_S$. At any general-position placement the span $W_i$ of the clique on $U_i$ has dimension $\rho(|U_i|)$. Since the two cliques together complete all cross edges, $W_1+W_2$ has dimension $\rho(n)$. By the dimension count their intersection is the span of $K_S$.
-
-It follows that each $J_i$ spans $W_i$ at every general-position placement. Indeed express a vector in $W_i$ as a sum of vectors from the spans of the $H_j$. The term from the opposite side belongs to the intersection. Every general-position placement of a single side extends to the whole graph.
-
-A stress is a linear dependence among edge rows. Put $k_i=|J_i|-\rho(|U_i|)$, so $k_1+k_2=|F|$. Let $M_i$ be the matrix with $k_i$ rows obtained by restricting a basis of stresses of $J_i$ to $F$. The restrictions have full row rank by independence of $H_i$. The determinant of the stacked matrices is nonzero. In fact a dependence in the stack gives two stresses whose coefficients on $F$ cancel, hence a stress on $G$. Cancellation also on all other edges would force both stresses to be supported on $K_S$, whose rows are independent. Conversely, a stress on $G$ splits this way by the intersection formula. Expanding the determinant gives
+Index partitions $F=T_1\mathbin{\dot\cup}T_2$ by $|T_i|=k_i$. For such a partition put $B_i=J_i\bs T_i$. Call the partition viable if each $B_i$ is a generic basis. In these coordinates the separator identity of Dubin and Peled \cite[Lemma~4.1]{DP} is
 \begin{equation}\label{eq:split}
- \sum_{T_1\sqcup T_2=F,\ |T_i|=k_i}
-        \pm\det M_1[T_1]\det M_2[T_2].
+ D_G=\sum_{T_1,T_2}\epsilon(T_1,T_2) D_{B_1}D_{B_2},
+                    \qquad\epsilon(T_1,T_2)\in\{1,-1\}.
 \end{equation}
-Here brackets designate selected columns. A summand is nonzero exactly when both $B_i=J_i\bs T_i$ are bases of the respective row spaces at this placement. Call the partition viable if this happens generically. This is the stress version of the separator expansion of \cite[Lemma~4.1]{DP}.
+To see this, first expand along $K_S\cap E$, whose rows are unit vectors. Then expand along the private rows of the first side, which must use all its private columns and $T_1$ among the remaining shared columns. The minor is the determinant for $B_1$ upon restoring the other shared unit rows. The complementary minor gives $B_2$. This also proves the identity for generically dependent graphs of the same size.
 
-Put the common points at $e_1,\ldots,e_d$ as in Section~3. Transform the finite points of side one by $z\mapsto\Lambda z+b$ with $\Lambda=\operatorname{diag}(\lambda_1,\dots,\lambda_d)$ invertible. Restoring the shared representatives by factors $\lambda_s^{-1}$, we see from \eqref{eq:transform} that a stress coefficient at $ij\in F$ is multiplied by $\lambda_i\lambda_j$. Hence the determinant becomes
+Equivalently a choice $T_i$ gives a generic basis on side $i$ precisely when the stress space of $J_i$ projects isomorphically to $T_i$, at a generic placement. Here the stress space is the space of row relations. In particular, the choices of $T_i$ are bases of a linear matroid on $F$, represented by the columns of a matrix whose rows are restrictions of a stress basis. For the complementary choices on the opposite side one can use the dual linear matroid, represented by the orthogonal complement of the row space. Thus, when viable partitions exist, their first parts are the common bases of two linear matroids of rank $k_1$ on $F$.
+
+\subsection{Leading coefficients}
+
+Apply the affine change $x\mapsto\Lambda x+b$ on the first side, where $\Lambda$ is diagonal with entries $\lambda_s\ne0$. The shared homogeneous vectors are restored by $\gamma_s=1/\lambda_s$. By \eqref{eq:transform}, the determinant of $B_1$ is multiplied by
+\[
+        \prod_{s\in S}\lambda_s^{\deg_{R_S[U_1]}(s)-\deg_{B_1}(s)}.
+\]
+After removing a common Laurent monomial, the full determinant therefore becomes
 \begin{equation}\label{eq:scale}
- P(\lambda)=\sum_{T_1,T_2}\pm\det M_1[T_1]\det M_2[T_2]
-                   \prod_{ij\in T_1}\lambda_i\lambda_j .
+  P(\lambda)=\sum_{T_1,T_2}\epsilon(T_1,T_2)D_{B_1}D_{B_2}
+                 \prod_{ij\in T_1}\lambda_i\lambda_j .
 \end{equation}
+This is independent of $b$. Group terms by the degree vector $\delta(T_1)$ on $S$. A group is called exposed if its coefficient is not identically zero and some linear functional on degree vectors is strictly maximized there among groups with nonzero coefficient.
 
 \begin{lemma}\label{lem:sign}
-For any general-position placements of the separate sides, $P$ cannot take both signs on the positive orthant. The same holds in each open orthant.
+If $G$ is sign coherent, then $P$ has a single weak sign on the product of any two normalized general-position chambers of the sides and any open orthant of $\lambda$.
+Consequently each exposed coefficient has a single weak sign on each product of side chambers. Two exposed coefficients have equal strict signs wherever both are nonzero, and their degree vectors agree modulo two.
 \end{lemma}
 \begin{proof}
 Consider a mixed test involving $a,b'$ finite points of the two interiors, both positive, and $d+1-a-b'$ shared points. Drop the corresponding shared coordinates. In the remaining $l=a+b'-1$ coordinates, the two difference spaces $A,B$ have dimensions $a-1,b'-1$ with every maximal coordinate minor nonzero, by general position with further shared points. Unless $\Lambda A\cap B\ne0$, a generic translation passes the test.
 
 The exceptional diagonal maps form a set of codimension at least two. Indeed a nonzero vector in $A$ mapping to one in $B$ has the same zero set of size $j$ as its image. The choices of the two vectors have dimensions $a-1-j$ and $b'-1-j$ by the minor condition. Quotient by simultaneous scaling, and allow free diagonal entries on their $j$ zero coordinates. This gives dimension at most $l-2-j$. Equivalently, after setting one nonzero coordinate of the first vector to one, the exceptional maps are covered by finitely many rational parametrizations of at most $d-2$ variables, including the omitted coordinates.
 
-These sets do not disconnect an orthant. From any point outside them the union of rays through them has measure zero by the same parametrization with one additional variable. Thus two points can be joined through a generic intermediate point by two straight segments avoiding them. A zero of $P$ on this complement would give a singular general-position placement after translation. Both strict signs, if present, would occur off the exceptional sets, which proves the claim.
+The same parameter count holds with the two placements varying in their chambers. Indeed the bases of the difference spaces with prescribed zero coordinates can be obtained by linear elimination with nonzero pivots, using finitely many choices of minors. In this open product domain the exceptional set is therefore covered by finitely many rational images of dimension at most the ambient dimension minus two. Removing it leaves a path-connected set. In any ball two remaining points can be joined through a generic intermediate point since the rays through each exceptional image from either endpoint still have measure zero. One can then use a finite chain of overlapping balls along any path in the open domain.
+
+At every remaining parameter a single translation works in a neighborhood. Thus the sign of $P$ is locally fixed there, allowing zeros, since the common monomial has constant sign and the combined configuration stays in general position. The polynomial has dense nonzero locus, so the local signs agree throughout, and continuity gives the claim also on the exceptional set.
+
+For an exposing functional $w$ substitute $\lambda_i=\sigma_i t^{w_i}$ with fixed $\sigma_i\in\{1,-1\}$ and let $t$ tend to infinity. The positive orthant gives both assertions about signs. If two exposed vectors differed in parity, changing one $\sigma_i$ would reverse their relative sign at generic placements, contradicting the result in that orthant.
 \end{proof}
 
-Call a degree vector in \eqref{eq:scale} exposed if some linear functional is strictly larger on it than on all other distinct degree vectors of viable partitions. Substituting $\lambda_i=t^{w_i}$ for such weights and letting $t\to\infty$ shows that two exposed coefficients, when nonzero, must have the same sign for any generic placements of the sides.
+\subsection{One or two viable terms}
 
-\begin{lemma}\label{lem:forest}
-If $F$ has at most one cycle and it is odd whenever present, there is exactly one viable partition. Its two $B_i$ are bases at every general-position placement.
+For the rest of the proof of Theorem~\ref{th:large} we induct on $n$, the case $n=d+1$ being the clique. The assumption on $A$ passes to every candidate side basis with all edges of $A$ on that side retained. Indeed it contains $G[U_i]$, so every missing biclique is also missing in $G$, and the new missing graph is contained in the restriction of $K_V\bs A$. In particular, every sign coherent candidate side basis is weakly saturated by induction.
+
+\begin{lemma}\label{lem:pair}
+At most one exposed group can have just one viable term. If it occurs, both associated bases are weakly saturated. No exposed group has exactly two viable terms.
 \end{lemma}
 \begin{proof}
-The unsigned vertex-edge incidence columns of $F$ are independent over $\R$, by deleting leaves and then checking the odd cycle. Thus the edge weights $\lambda_i\lambda_j$ can have arbitrary positive magnitudes by taking logarithms. Their signs can be prescribed up to simultaneous reversal. On a forest assign signs successively, and on an odd cycle reverse all desired signs if necessary to make their product positive.
+A nonzero exposed product has factors with a single weak sign on each chamber, by fixing the other side generically. Induction gives weak saturation. For two distinct such choices on the first side, the normalized bracket products differ by Section~2. At a generic real point of the vanishing locus of a bracket occurring in just one, moving through that locus reverses their relative sign. Indeed the bracket is a simplex determinant, and its smooth real zeros are dense in that locus by the parametrization used in Lemma~\ref{lem:wall}. All other brackets can be kept nonzero. This contradicts Lemma~\ref{lem:sign} with the other side fixed.
 
-If two partitions are viable, their distinct monomials in the edge weights can both be made dominant, one at a time, by increasing just the weights of the selected first part. Choose signs so that their signed terms have opposite signs, using an edge in the symmetric difference. Simultaneous reversal affects both terms equally. This contradicts Lemma~\ref{lem:sign}. The unique surviving term must be nonzero at every general-position placement of the graph by \eqref{eq:split}, and either side can be extended to such a placement.
+Now consider a nonzero exposed coefficient with two viable terms. Absorb the fixed signs into the factors and write it as
+\[
+                       f_1(x)g_1(y)+f_2(x)g_2(y),
+\]
+where $x,y$ are the independent normalized placements. If $f_1,f_2$ are proportional, both are sign coherent by the product argument. Their side graphs would be weakly saturated and have different normalized bracket products, a contradiction. The same applies to $g_1,g_2$.
+
+We show that $f_1/f_2$ takes all sufficiently small positive values and all sufficiently small negative values, each interval inside a single chamber. If the first side graph for $f_1$ is weakly saturated, $f_1$ is a squarefree bracket product. The two polynomials have the same total degree, as follows by using $\lambda_s=t$ for every $s$ in the transformation formula. Since they are not proportional, some bracket of $f_1$ does not divide $f_2$. Cross its wall at a generic point as before.
+
+Otherwise induction gives a sign change of $f_1$ inside a chamber. Choose a line segment in the chamber on which $f_1$ changes sign and $f_2$ is not identically zero. Such a segment exists by joining opposite signs by a polygonal path with generic intermediate points. At some crossing the order $m_1$ of $f_1$ is odd. If $m_2$ is the order of $f_2$ there, the minimum of $m_1,m_2$ must be even, since at generic $y$ the sum has precisely this order, using nonproportionality of the two $g$'s. Hence $m_2<m_1$ is even, and the quotient again takes both intervals.
+
+By symmetry $g_2/g_1$ does the same. Fix $y$ giving a sufficiently small negative quotient, then vary $x$ on the positive interval just obtained with $f_2$ nonzero and of fixed sign. The sum changes sign in a single product of chambers. This contradicts Lemma~\ref{lem:sign}.
 \end{proof}
 
-\section{A cut with three vertices on each side}
 
-\begin{proposition}\label{prop:six}
-Let $G$ be a basis on $d+6$ vertices with minimum degree at least $d+1$. Suppose no cut of size $d$ leaves a component of order two. Then there is no separation of order $d$ with both interiors of size three.
-\end{proposition}
+\section{Unique allocation of the missing pairs}\label{sec:unique}
 
+We first record elementary facts about possible coincidences of degrees. We refer to two edges with a common endpoint as an adjacent pair.
+
+\begin{lemma}\label{lem:common}
+Suppose two rank-two linear matroids have edges as ground elements. If all three perfect matchings on four vertices are common bases, there are at least two adjacent pairs among the common bases on those vertices.
+\end{lemma}
 \begin{proof}
-Suppose such a separation exists. On either side let $I_i=K_{U_i}\bs J_i$. Every pair in $I_i$ has an interior endpoint, and each interior vertex can miss at most one neighbor on its side. Two of them cannot miss the same shared neighbor. Otherwise the two are adjacent and have the same $d$ external neighbors, whose removal separates the pair. Thus $I_i$ is a matching. Put $m_i=|I_i|$. The clique on $d+3$ vertices has a three-dimensional stress space, so $k_i=3-m_i$.
-
-\subsection*{The two-dimensional stress coordinates}
-
-For either side take the matrix of homogeneous rows $p_i$ and a matrix $Z$ whose two columns span the kernel of its transpose. Any two rows $z_i$ of $Z$ are independent, by the complementary-minor argument in Lemma~\ref{lem:conn}. The clique stresses are the off-diagonal entries of $ZQZ^{\mathsf T}$, for $Q$ a symmetric two-by-two matrix. Indeed, the product annihilates the point matrix, and the resulting map is injective because a diagonal matrix annihilating that matrix must vanish. Dimension proves surjectivity.
-
-Write $v_{ij}=z_i\odot z_j$ for the functional $Q\mapsto z_i^{\mathsf T}Qz_j$. Up to a common nonzero factor and signs from fixed column orders, a minor $\det M_i[T]$ is
-\[
-                 D_i(T)=\det(v_e:e\in I_i\cup T).
-\]
-This follows by restricting the functionals in $T$ to the common kernel of those in $I_i$. All directions of the $z$'s are free subject to pairwise independence. Indeed choose representatives of the three interior directions adding to zero, possible with nonzero multipliers. Choose arbitrary nonzero representatives at $S$. The equations $Z^{\mathsf T}P=0$ with $p_s=e_s$ and last coordinates one at the three interior points are solvable coordinate by coordinate since the three interior rows have rank two. The resulting point matrix $P$ has full rank and is in general position by complementary minors.
-
-The case $m_i=3$ is impossible. Give the three disjoint pairs of $I_i$ three distinct orthogonal pairs of directions with all six directions distinct, and choose the other directions generically. Then $Q$ equal to the identity gives a nonzero stress on $J_i$, contradicting $k_i=0$ at that placement.
-
-For an ordered triple of pairs the following formula, up to a fixed nonzero factor, will suffice. Write $[ij]=\det(z_i,z_j)$, and suppose two pairs are $ab,ac$. Then
-\begin{equation}\label{eq:binary}
-              \det(v_{ab},v_{ac},v_{ef})=\pm [bc][ae][af]
-\end{equation}
-in a fixed normalization, as seen by taking $z_a=(1,0)$. Thus a triple is generically independent unless it is a star. For three disjoint pairs, two functionals are independent and the last pair can plainly be chosen to give a third independent functional. It follows that a one-column choice ($k_i=1$) always works. For two columns the only forbidden choices are pairs of edges both incident with the shared endpoint of the single member of $I_i$, if it has one. For three columns the forbidden choices are precisely stars.
-
-There are at least two viable partitions. Indeed, at a viable partition each unselected column on either side is nonzero and has an expansion in the selected columns of that side. Draw arcs from each edge to the selected edges used by its expansion on the opposite side. There is positive outdegree at every vertex, hence a directed cycle. In a shortest cycle each inserted column has a unique nonzero coordinate among the removed cycle columns, that of its successor, since any other arc would shorten the cycle. Swapping on that cycle therefore preserves both bases.
-
-\subsection*{Comparing exposed coefficients}
-
-If either $k_i=1$, scale that side in \eqref{eq:scale}. Two distinct single-edge terms can be made dominant with opposite signs, by first choosing vertex signs and then making both endpoint magnitudes large for the desired pair. This contradicts Lemma~\ref{lem:sign}.
-
-We will repeatedly use the following observation. If two exposed degree vectors each have a single viable term and these vectors have different parity in some coordinate, changing the sign of the corresponding representative on side one reverses their relative sign. This contradicts Lemma~\ref{lem:sign}. The same contradiction holds when the two first-side determinants are products of three distinct brackets as in \eqref{eq:binary} with different sets of factors. Move one of the shared vectors through parallelism with its partner in a factor belonging to just one product. At a generic such crossing only that bracket changes sign. All comparisons may be made with generic directions on both sides, so that all other nonzero polynomial conditions required hold. A factor containing an interior vector may be tested by moving its shared partner.
-
-Suppose $k_1=2$, $k_2\in\{2,3\}$, interchanging the sides if needed. Unless $F$ contains a four-cycle, Lemma~\ref{lem:forest} applies, since $|F|\le5$ and two triangles on five edges contain a four-cycle. Fix such a cycle. Any viable adjacent pair on side one is a unique exposed term, by favoring its center first and then its two leaves. Its determinant has the three distinct bracket factors in \eqref{eq:binary}, two involving the center and the fixed endpoints of the pair in $I_1$.
-
-When $k_2=2$, at most one of the four adjacent cycle pairs is forbidden on side one and at most one has forbidden complement. When $k_2=3$, write $e$ for the extra edge. A cycle pair is lost on side two only if $e$ meets the center of the remaining pair. If $e$ has at most one endpoint on the cycle we again have at least two viable adjacent pairs. Otherwise $e$ is a diagonal. Pair it with an incident cycle edge at either end. The complement is a path of three edges, and at least two of the four choices work on side one. In all cases the distinct viable adjacent pairs give different sets of bracket factors, since their vertex degrees differ. This is impossible by the observation above.
-
-\subsection*{Two triples}
-
-It remains that $k_1=k_2=3$, so $F$ has six edges. A triple is viable precisely when neither it nor its complement is a star. The degree vectors of viable triples are symmetric by complementation about half the degree vector of $F$.
-
-Any viable triangle is a unique exposed term, by favoring its vertices. Its complement is therefore also unique and exposed. The two degree vectors have different parity unless the complement is another triangle, in which case their bracket factors differ. Thus no viable triangle occurs.
-
-A viable path of three edges has an exposed degree vector. Favor its two degree-two vertices first and then its two leaves. The only possible other term with this degree vector interchanges the attachments of those leaves. If the path is unique, its complement is also unique and exposed. If their degree parities agree, the complement must also be a path with the same leaves. Its two centers are different as a set, since identical degrees would force another term of the same degree. The bracket sets therefore differ, again impossible.
-
-If both paths occur, their determinants on side one have a ratio which, up to sign, is
-\[
-                \frac{[ik][jl]}{[il][jk]},
-\]
-where $i,j$ are the centers and $k,l$ the leaves. Keeping three directions fixed, this ratio takes every real value except $0,1$ as the fourth varies through distinct projective directions, with a possible overall sign. In fact $F$ is necessarily the clique on these four vertices. The two paths together contain $ij,ik,il,jk,jl$. Since neither triangle containing $ij$ is viable, its complement must be a star. The sixth edge must therefore meet both $k$ and $l$, forcing it to be $kl$. The complementary triples are paths with centers $k,l$, so their determinant ratio on side two is also a nonconstant cross ratio.
-
-Since the two sides vary independently, the sum of the two terms is generically nonzero. By permuting the four labels this holds simultaneously for all six choices of center pair. Compare the exposed sums for centers $ij$ and $ik$. Their degrees at $j$ are two and one respectively. Changing the sign of $\lambda_j$ if needed, we can therefore make their contributions have opposite signs. Varying the magnitudes within this same orthant exposes each in turn, contradicting Lemma~\ref{lem:sign}.
-
-Finally, suppose there is a viable triple formed by two edges $ia,ib$ and a disjoint edge $cd$. Its degree vector is exposed by favoring $i$ and then the four leaves, since triangles and paths have been excluded. Any other triple of that degree either uses $ic,id,ab$, giving two complementary triangles in $F$, or, after relabeling, uses $ia,ic,bd$. In the latter case $F$ contains
-\[
-                    ia,ib,ic,cd,bd
-\]
-and one further edge. The two paths $ia,ib,bd$ and $ia,ic,cd$ could both be nonviable only if the extra edge is $bc$, as their complements must be stars. But then $ib,ic,bc$ is a viable triangle. Thus the term is unique. Its complementary degree vector is exposed and unique. If the parities agree the complement must also have two adjacent edges and one disjoint edge, with the same four leaves. The centers differ, so the bracket sets differ. This is again impossible.
-
-The only remaining possibility is that both triples in a viable partition are matchings. Exchanging one edge of each leaves both triples nonstellar because each retains two disjoint edges. If the exchanged edge meets either of the two retained edges, a viable nonmatching triple results. Such a choice exists whenever the matchings meet in a vertex, by removing a different edge of the first matching. If the matchings are vertex-disjoint, all triples are matchings and each has a unique exposed degree vector, so the parity comparison applies. This exhausts the cases.
+For each ground element used, record its parallel class in each matroid as two coordinates. An allowed pair differs in both. For one matching let its two elements have coordinates $(1,1),(2,2)$, after relabeling. If at most one adjacent pair is allowed, choose this matching disjoint as an edge set from that pair. Every other element among the six must share a coordinate with each of these two, hence has coordinates $(1,2)$ or $(2,1)$. Each of the other matchings must use both types. This gives two further allowed pairs between these two matchings, a contradiction.
 \end{proof}
 
-\section{Completion from available edges}
+On four vertices a two-edge degree vector determines its edges except for perfect matchings. A three-edge vector determines its edges except for a path of three edges. For fixed centers $i,j$ and leaves $k,l$ the two paths are
+\[
+                  \{ij,ik,jl\},\qquad \{ij,il,jk\}.
+\]
+The remaining triples are stars and triangles. Passing to complements in a fixed edge set preserves equality of degree vectors.
 
-\begin{proof}[Proof of Theorem~\ref{th:main}]
-It suffices to prove \eqref{eq:closure}, since $\cl_d(E)=K_V$. Induct on the number of vertices. The initial clique on $d+1$ vertices has independent rows. If a degree-$d$ vertex exists use Lemma~\ref{lem:one}. If a cut of size $d$ leaves a two-vertex component and the minimum degree is at least $d+1$, its two vertices have the same $d$ external neighbors. Propositions~\ref{prop:unique} and~\ref{prop:transfer} apply. In both reductions, when a smaller-basis support is available we keep all available old edges as well, as explained before Lemma~\ref{lem:one}.
+If $\dim\ker I(F)\le1$ then each group has at most two terms, since a line meets a Boolean cube in at most two vertices. If there is a coincidence, all differences between distinct equal-degree sets are the same vector up to sign. Indeed the entries of every difference lie in $\{0,1,-1\}$. Write $C$ for its support. Every such pair restricts to complementary sets on $C$ and agrees elsewhere. In particular $|C|\ge4$.
 
-We may therefore assume that every cut of size $d$ leaves components of order at least three. There is such a cut by $d$-connectivity and Lemma~\ref{lem:conn}. By Proposition~\ref{prop:six} the two interiors of any such separation have sizes at least three and four in some order. Their cross pairs are absent in $G$. Consequently $\cyc[S]$ has at most one cycle and any cycle is odd. Lemma~\ref{lem:forest} gives a unique viable partition and two smaller bases.
+\begin{proposition}\label{prop:unique}
+Suppose that $\min(k_1,k_2)\le1$ or the graph $(S,F)$ is admissible. Then there is a unique viable partition. Its two bases are weakly saturated.
+\end{proposition}
+\begin{proof}
+We can interchange the sides. For $\min(k_1,k_2)\le1$ every group has at most one viable term. In the admissible case the only possibility of more than two is a group of three perfect matchings on four vertices, after complementation if necessary. But then Lemma~\ref{lem:common} gives at least two viable adjacent pairs. Each is exposed by favoring its center first and then its leaves. This contradicts Lemma~\ref{lem:pair}. Therefore every exposed group consists of one viable term, and there is only one exposed group. A finite set with just one exposed point is a singleton, so all other group coefficients vanish identically. Denote the surviving partition by $T_1,T_2$ and its weakly saturated bases by $B_1,B_2$.
 
-For each $f\in T_i$ expand its row in $B_i$, the side where it is absent. Draw arcs from $f$ to the members of $T_{3-i}$ with nonzero coefficients in this expansion. The directed graph has no cycle. Indeed a shortest cycle has only the successor arcs among its vertices. In each basis deleting its cycle edges and inserting the cycle edges from the opposite class therefore gives an invertible change of basis, since the inserted coordinates modulo the retained rows form a permutation matrix with nonzero weights. This contradicts uniqueness.
+We must still exclude viable terms whose entire group cancels. These terms would be invisible in every diagonal stretch. For $f\in T_i$ expand $r_f$ in $B_i$. Draw an arc $f\to g$ to each $g\in T_{3-i}$ whose coefficient is nonzero. If $W\subseteq F$, switching the parts of every edge in $W$ changes each of the two determinants by the corresponding exchange minor. More precisely, on side $i$ its rows are indexed by $W\cap T_i$ and its columns by $W\cap T_{3-i}$. For a viable switch their sizes are equal. The product of the two minors is a signed sum over directed cycle covers of the graph induced by $W$. For a unique cover the product is, up to sign, just the product of its arc coefficients. In particular a shortest directed cycle is a viable switch, since it has no further arcs between its vertices.
 
-First, starting with all of $E$, construct $F$ in reverse topological order. Each required local support has then been supplied, and induction applies on the appropriate side. Complete both cliques by induction, then every cross edge using $S$. This proves $\sat(E)=K_V$.
+Whenever two such single products contribute to the same group, their quotient on each side is invariant under every transformation \eqref{eq:transform}. In fact the switched bases have equal degrees vertex by vertex, and the quotient is, up to sign, their determinant ratio. Thus any nonproportionality on one side persists in the normalized chart. Since the two sides vary independently, this suffices to rule out an identically zero sum of the two products.
 
-Now fix $a\in\cl_d(A)\bs E$. If $G+a$ is $(d+1)$-connected, Lemma~\ref{lem:conn} shows that exchanging any original edge for $a$ preserves generic rank. Thus the support of $a$ is all of $E$ and $A=E$. Otherwise choose a cut of size $d$ of $G+a$, hence also of $G$, and perform the preceding decomposition for this cut. Both ends of $a$ lie on one side. Start with its expansion in that side's basis, choosing the side omitting $a$ if $a\in F$. Substitute the expansions of missing edges recursively, following only nonzero coefficients. The acyclic graph makes this finite.
+\subsection*{At most four nonisolated vertices}
 
-Every terminal edge $h$ reached by this procedure belongs to $A$. To prove this, suppose $h\in E\bs A$. Under the diagonal change on side one, the expansion coefficient from a pair $e$ to a pair $f$ on that side is multiplied by $t_e/t_f$, where $t_{ij}=\gamma_i\gamma_j$ with $\gamma_i=\lambda_i^{-1}$ on $S$ and one elsewhere, by \eqref{eq:transform}. The second side is unchanged. For paths to $h$ the starting factor is common. Each intermediate missing edge contributes its own $t_f$ or its inverse, with the sign of the exponent determined by its class. The terminal factor is common if $h\notin K_S$. Otherwise it is one or $t_h^{-1}$, using a pair in $\cyc[S]\bs F$.
+Assume first that all pairs of $F$ are on four vertices, adding unused vertices to the notation if necessary. Only the cases $k_1=2$ or $k_1=k_2=3$ remain, with $k_1\le k_2$.
 
-The intermediate edge sets distinguish the paths, as their order is determined by any topological ordering. The resulting Laurent monomials are distinct because the unsigned incidence columns of $\cyc[S]$ are independent. Thus the sum of the nonzero path contributions does not vanish identically. Some general-position extension realizes a nonzero coefficient by Lemma~\ref{lem:sign} and its proof. Exchanging $h$ for $a$ there gives full rank, hence also generically, contrary to $a\in\cl_d(A)$. This proves the assertion about terminal edges.
+Let $k_1=2$. The surviving first part must be an adjacent pair if any group cancels, and the canceling group consists of precisely two perfect matchings. Write the surviving pair as $\{a,b\}$, and the matchings containing these edges as $\{a,a'\}$ and $\{b,b'\}$. If both matchings are viable, the two first-side products relative to the survivor are the single entries $c_{ba'}$ and $c_{ab'}$. The cross choice exchanging $a$ for $a'$ is another adjacent pair and is forbidden. Thus at least one of the arcs $a\to a'$ and $a'\to a$ is absent. On the corresponding side one of the displayed entries, or its reverse on the second side, has a pole at which the competing entry is finite and nonzero by Lemma~\ref{lem:wall}. They cannot cancel.
 
-Construct just the missing edges encountered in the expansion, in reverse topological order, and finally $a$. On each side all original edges of $A$ on that side are available, and all the required additional basis rows have already been constructed. The complement of the available subset of the side basis is contained in $\cyc[U_i]$, so induction applies at each step. For targets in $E$ itself independence suffices. This proves the theorem.
+Otherwise the third matching $\{u,v\}$ is viable, as is, say, $\{a,a'\}$. No one-edge switch from $\{a,b\}$ to an edge of $\{u,v\}$ is viable, since each gives another adjacent pair. The two exchange minors for the third matching are both nonzero, with disjoint arc directions on the four possible pairs. They must each consist of a single permutation, the two permutations being complementary. Label $u,v$ so that the first side uses $a\to u$ and $b\to v$. Then $b\to u$ is absent. The product $c_{au}c_{bv}$ has a pole from $c_{au}$ at which both $c_{bv}$ and the competing entry $c_{ba'}$ are finite and nonzero. This again rules out cancellation.
+
+If $k_1=k_2=3$ then $F$ is the entire clique on four vertices. Each canceled group consists of two paths. Suppose first that the survivor is a star or triangle. Interchange sides so that
+\[
+            T_1=\{12,13,14\},\qquad T_2=\{23,24,34\}.
+\]
+A viable one-edge switch must give a path with center $1$ and one more center. Its companion with the same degrees is also a one-edge switch. For centers $1,2$ the two arcs on side one are $14\to24$ and $13\to23$. The cross switch $14\to23$ gives a triangle and is forbidden. As for adjacent pairs above, a missing arc in one direction rules out cancellation by Lemma~\ref{lem:wall}. Permuting labels proves that there are no viable one-edge switches.
+
+Each viable two-edge switch now gives an oriented four-cycle, with no other arcs on its four vertices. For centers $2,3$ the two candidates are
+\[
+ \{13,14\}\longleftrightarrow\{23,34\},
+ \qquad
+ \{12,14\}\longleftrightarrow\{23,24\}.
+\]
+Their cycles use the common pair $14,23$ in the same direction. Reverse the drawing if needed, so that the shared arc is $14\to23$ in the drawing. The remaining arcs on that side are $13\to34$ and $12\to24$. The arc $13\to24$ would create the directed cycle
+\[
+                    14\to23\to13\to24\to14 ,
+\]
+giving the forbidden star $\{12,23,24\}$. Hence it is absent. After canceling the common factor, the wall lemma distinguishes the two products. If the drawing was reversed, the same argument uses the reversed entries, with the missing arc reversed as well. This disposes of all two-edge switches. The three-edge switch gives the opposite triangle and is impossible.
+
+
+It remains to consider a surviving path. Label the parts by
+\[
+ T_1=\{a,b,c\}=\{12,13,24\},\qquad
+ T_2=\{A,B,C\}=\{34,14,23\}
+\]
+in the indicated orders. The companion of the survivor, $\{a,B,C\}$, is not viable. A canceled group with center edge $B$ would require the two switches
+\[
+                    a\longleftrightarrow B,\qquad
+                    \{b,c\}\longleftrightarrow\{A,B\}.
+\]
+Neither $b$ nor $c$ can form a two-cycle with $B$, since each such switch gives a star or triangle. Consequently the double switch has just one cycle cover, say $b\to B\to c\to A\to b$ after interchanging the names $b,c$ if needed. The second-side product $c_{Bc}c_{Ab}$ cannot be proportional to $c_{Ba}$ since $B\to b$ is absent. The same argument works for the other three center edges $C,b,c$, interchanging sides as necessary.
+
+Thus only the pair with center edge $A$ could cancel. Its two switches use $\{a,A\}$ and the full six vertices. This case will follow from the next argument, with $L=\{a,A\}$.
+
+\subsection*{Two possible switches}
+
+Suppose $\dim\ker I(F)\le1$ and there is a canceled group. Use $C$ for the fixed support of all equal-degree differences as above. Since the surviving first part is alone in its group, every viable nonempty switch has one of two complementary restrictions $C_0,C_1$ to $C$, obtained by comparing the survivor with the two alternatives on $C$. Choose an inclusion-minimal set $L$ outside $C$ occurring in such a switch. On the subgraph of arcs induced by $L\cup C$ the only viable nonempty switches are then
+\[
+                          L\cup C_0,\qquad L\cup C_1 .
+\]
+The pending case of the surviving four-vertex path has this same form, with one of $C_0,C_1$ empty. In all cases $|C|\ge4$.
+
+If $L$ is nonempty, every directed cycle contains every vertex of $L$. Indeed a shortest cycle within its vertex set gives a viable nonempty switch, as observed above. Deleting one vertex of $L$ leaves an acyclic graph. Hence each directed cycle is the unique cycle cover on its vertices, since its order away from the deleted vertex is fixed by a topological ordering. There are exactly two cycles. Cut them open at the deleted vertex. The resulting two paths can differ only between one divergence and one reunion, since two separate divergences allow recombination into further paths. The longer of their two exclusive parts contains at least two vertices. Let $f,g$ be its first two vertices. No other row on the two cycles can have an arc to $g$, since in the opened acyclic graph such an arc gives another path. Thus the pole in $c_{fg}$ distinguishes the two products by Lemma~\ref{lem:wall}.
+
+If $L$ is empty, $C_0,C_1$ are both nonempty and induce chordless directed cycles. Indeed each has a cycle cover, and a shortest cycle therein must comprise all its vertices. We claim that some vertex of one cycle has no incoming arc from the other cycle. Otherwise consider any two cross arcs $x\to y$ and $z\to w$ in opposite directions, where $x,w\in C_0$ and $y,z\in C_1$. Following the directed segments from $w$ to $x$ and from $y$ to $z$ gives a cycle. It must contain every vertex of one of $C_0,C_1$, by the shortest cycle argument. Thus $w$ is the successor of $x$ or $z$ is the predecessor of $y$.
+
+If $|C_0|\ge4$, fix $x\to y$. Every $w$ other than the successor of $x$ must receive a cross arc from the predecessor of $y$. But taking $x'\to y'$ with $y'\ne y$ then forces all these $w$ to be the successor of $x'$, which is impossible. Interchanging roles leaves two cycles of length two. In a bipartite graph every vertex then has only one possible cross neighbor, so incoming cross arcs at all vertices force a mixed two-cycle, again impossible. This proves the claim. The arc into the vertex supplied by the claim has a pole distinguishing the products. This rules out cancellation in the last case and proves the proposition.
 \end{proof}
 
-The general conjecture still requires control of larger sides when several separator-edge sets have the same vertex degrees. In that case a diagonal rescaling alone need not separate their contributions to the determinant.
+
+\section{Small sides}\label{sec:small}
+
+If $|U_i\bs S|=a$ then $k_i\le\binom a2$, by counting the edges of the clique on $U_i$. Thus a side of size one or two outside $S$ is covered by Proposition~\ref{prop:unique}, even if $F$ is unrestricted. We now treat the remaining case in which $S$ need not be disjoint from a missing $K_{3,4}$.
+
+\begin{lemma}\label{lem:small}
+If both interiors have size three, then $(S,F)$ is admissible.
+\end{lemma}
+\begin{proof}
+We have $|F|\le6$. The only nonadmissible graph with at most six edges, apart from isolated vertices, is $K_{2,3}$. Indeed on a connected component with $v$ vertices the unsigned incidence rank is $v-1$ in the bipartite case and $v$ otherwise, since a left kernel vector must have opposite values at adjacent vertices. Positive nullity requires at least four edges on a component. Nullity at least two on at most six edges therefore requires a single such component. It either has four vertices and six edges, which is admissible, or is bipartite with five vertices and six edges, giving $K_{2,3}$.
+
+In the latter case $k_1=k_2=3$ and each $J_i$ is complete on $d+3$ vertices. The triples of $F$ that can be deleted from such a clique while leaving a generic basis are precisely the nonstars. To check this let $P$ be the matrix of homogeneous point rows and take a basis of $\ker P^{\mathsf T}$ as the two columns of $Z$. Its rows $z_i$ are pairwise independent. The clique stresses are the off-diagonal entries of $ZQZ^{\mathsf T}$, with $Q$ symmetric of order two. Indeed the map is injective since a diagonal matrix annihilating $P$ vanishes, and dimension proves surjectivity. The three functionals $Q\mapsto z_i^{\mathsf T}Qz_j$ at a star are dependent. If the edges are $ab,ac,ef$ with $e,f\ne a$, the determinant of the functionals is, up to sign,
+\[
+                       [bc][ae][af],\qquad [ij]=\det(z_i,z_j),
+\]
+as seen by taking $z_a=(1,0)$ in a suitable basis. This is nonzero, and every nonstar triple here contains an adjacent pair.
+
+With bipartition $\{a,b\},\{x,y,z\}$, take the first part $\{ax,bx,ay\}$. It and its complement are paths. It is uniquely exposed by first favoring $x$, then $a$, then $y$. The choice with $y,z$ interchanged is also uniquely exposed. This contradicts Lemma~\ref{lem:pair}.
+\end{proof}
+
+We conclude that every separation of order $d$ has a unique viable partition with weakly saturated sides. Indeed, if the interiors have sizes at least three and four, in some order, admissibility follows from the hypothesis of Theorem~\ref{th:large}. All smaller cases have just been treated.
+
+\subsection{Completion of the whole graph}
+
+There is at least one separation by Lemma~\ref{lem:degree}. At any such separation use the unique viable partition and draw arcs as in Proposition~\ref{prop:unique}. The directed graph has no cycle, since switching on a shortest cycle gives another viable partition. Construct $F$ in reverse topological order. At the step for $f\in T_i$, all edges in its support in $B_i$ are available, so induction generates $f$. We retain all original edges on that side whenever applying induction. Then the two sides can be completed by weak saturation of the $B_i$, and each remaining cross edge completes a clique with $S$. Thus $G$ is weakly saturated.
+
+
+\section{Completion from a subset of edges}\label{sec:support}
+
+It remains to prove \eqref{eq:closure}. Fix $a\in\cl_d(A)\bs E$. If $G+a$ is $(d+1)$-connected then Lemma~\ref{lem:conn} applies since $G$ is weakly saturated. Exchanging any edge of $G$ for $a$ preserves generic rank, so the support of $a$ is the whole of $E$. Then $A=E$ and we are done.
+
+Otherwise choose a separation of order $d$ of $G+a$, hence also of $G$. Use its unique viable partition for $G$. Start with the expansion of $r_a$ on the side containing $a$, choosing the side omitting it if $a\in F$. Recursively substitute for missing separator edges. Each substitution uses just the nonzero coefficients in the corresponding basis. The directed graph of substitutions is acyclic as above. To use induction we must show that no original edge reached in this process lies outside $A$.
+
+\subsection{Paths and exchanges}
+
+Suppose such an edge $h\in E\bs A$ is reached. Form a directed graph with source $a$, sink $h$ and intermediate vertices $F\bs\{a\}$. From each source row, including each intermediate row expanded on its own side, keep the arcs with nonzero coefficients to intermediate vertices and to $h$. If $a\in F$ it was already a vertex of the original directed graph, and we discard incoming arcs to it. Acyclicity is preserved. When $h\in K_S$, it is an edge of both bases. To distinguish the two possible final sides, replace each arc to $h$ from side two by an arc to a new vertex $h^*$ followed by a unit arc $h^*\to h$. Arcs from side one to $h$ are unchanged.
+
+The graph $G'=G-h+a$ has the same separation. Its missing pairs on $S$ are
+\[
+ F'=(F\bs\{a\})\cup(\{h\}\cap K_S).
+\]
+Identify the last pair with $h^*$ when present, so the intermediate vertices are exactly $F'$. Start with the old assignment on $F\bs\{a\}$ and assign $h^*$ provisionally to $T_1$, indicating deletion from the first basis. For each path from $a$ to $h$, switch the assignments of exactly its intermediate vertices.
+
+\begin{lemma}\label{lem:path}
+These paths are in bijection with the viable partitions for $G'$. Relative to the two original basis determinants, the product of the new determinants is, up to sign, the product of the arc coefficients along the path.
+\end{lemma}
+\begin{proof}
+Given an assignment on $F'$, compare its two candidate graphs with the original $B_i$. The pair $a$ must be inserted on its starting side. Each switched old intermediate pair is inserted on the side previously omitting it and removed on the other. Finally $h$ is removed from its final side, indicated by the assignment of $h^*$ when present. Thus for balanced sizes the product of the two exchange minors expands into signed products of coefficients. A nonzero product pairs each inserted row on a side with one removed edge there. Each switched old vertex has one incoming and one outgoing arc, while $a$ has just one outgoing and $h$ just one incoming arc. The unit arc encodes precisely the case in which the last removal is on side two and $h$ is shared.
+
+Acyclicity excludes disjoint cycles, so the product traces a path. Conversely a path balances the sizes and supplies such a product. It is the only one for its assignment since a topological ordering fixes the order of its intermediate vertices. This proves both assertions.
+\end{proof}
+
+\subsection{Noncancellation of the paths}
+
+The coefficient of $r_h$ in $r_a$ in $G$ vanishes identically by $a\in\cl_d(A)$. Hence $D_{G'}$ vanishes identically. By \eqref{eq:scale} applied to $G'$, each group of viable partitions with a given degree vector sums to zero as a polynomial in the two independent placements. In particular there is no group with just one viable partition.
+
+We show that the paths must occur in pairs. If both interiors have size at least three and one has size at least four, $F'$ is a subgraph of the admissible missing graph on $S$ for $A$. If both have size three, the same incidence count as in Lemma~\ref{lem:small} applies, with a possible exception when $F'$ is $K_{2,3}$. In that exception the two sides augmented by $K_S$ must again be complete, since the two deletion counts sum to six and are at most three each. The two uniquely determined triples exhibited in that lemma give singleton groups, a contradiction. Finally, if one interior has size at most two, the deletion count for that side of $G'$ is at most one, so every group is a singleton. In all the remaining cases, groups have at most two viable terms, since three perfect matchings would give a singleton adjacent pair by Lemma~\ref{lem:common}.
+
+Take a pair of paths in one group. Denote by $C$ the symmetric difference of their intermediate vertex sets, equivalently of the two first parts. Then $|C|\ge4$. No third path can agree with them off $C$. For nullity at most one this follows because any other nonsingleton group must also differ on exactly $C$, with the same two restrictions there. In the four-vertex case $C$ is a four-cycle. On $C$ the two first parts are the two perfect matchings, after complementation if necessary. Keeping the outside choice fixed, every other two-edge choice on $C$ is an adjacent pair, with a unique degree vector among all possible parts. For triples, the fixed extra edge is a diagonal of the cycle, so an adjacent pair together with that diagonal gives either a triangle or a star. These again have unique degree vectors. This proves the claim.
+
+The two paths consequently have just one divergence and one reunion. Otherwise switching at an intervening common vertex gives a third path agreeing off $C$. On the longer exclusive segment take its first two vertices $f,g$. They exist since the lengths of the exclusive segments sum to $|C|$. No other source row on either differing segment, including the divergence vertex, uses $g$. Such an arc, with the corresponding prefix and suffix, would give a third path as above. Acyclicity ensures this concatenation is a path. The arc $f\to g$ is a genuine coefficient, even when $g=h^*$.
+
+Cancel the common prefix and suffix products. Lemma~\ref{lem:wall} gives a pole on the side of $f\to g$ at which all other factors on that side, in both remaining products, are finite and nonzero. The quotient on that side is invariant under \eqref{eq:transform}, by Lemma~\ref{lem:path} and equality of the vertex degrees of the two candidate bases there. Thus it is nonconstant even after normalization. The other side varies independently, making cancellation of the two terms impossible. This proves that no terminal edge outside $A$ is reached.
+
+Use reverse topological order to construct the intermediate missing pairs encountered and finally $a$. At each step all the required basis edges on the relevant side are available and we retain every original edge of $A$ on that side, so induction applies. For targets in $E$ itself, independence gives $\cl_d(A)\cap E=A$. This finishes the proof of Theorems~\ref{th:large} and~\ref{th:main}.
+
+The unrestricted conjecture in dimensions $d\ge5$ still requires control of degree groups with more alternatives. For example, on a separator containing $K_{2,3}$ there are three choices of a triple with degrees $2,1$ on the first part and $1,1,1$ on the second. The two-term sign comparison by itself does not treat such groups.
+
 \Needspace{9\baselineskip}
 \section*{Acknowledgment}
-I asked Astra, an AI assistant from OpenAI, to seek open problems of broad interest and to pursue a stronger result whenever the first case suggested a general argument. Astra selected the Dubin--Peled conjecture, located the earlier three-dimensional program, developed the dimension-independent reductions and the argument with binary quadratics, checked the arguments and drafted the manuscript.
+I asked Astra, an AI assistant from OpenAI, to select open problems of broad interest and to return to earlier work when a substantial extension seemed possible. Astra chose the Dubin--Peled conjecture, located the earlier three-dimensional program, developed the separator and sign arguments, and in this revision derived the flat-simplex criterion and the four-dimensional proof. Astra checked the arguments and drafted the manuscript.
 
+\Needspace{21\baselineskip}
 \begin{thebibliography}{9}
 \bibitem{DP}
 O. Dubin and Y. Peled,
@@ -380,5 +467,12 @@ Lean4Human,
 Complement criterion for up to three missing edges,
 \href{https://github.com/lean4human/L4H-20261215-054926-2FE8-HighDimensionalRigidityImpliesCliqueWeakSaturation/issues/2}{HighDimensionalRigidityImpliesCliqueWeakSaturation, issue 2},
 2026, in Chinese.
+
+\bibitem{WW}
+N. L. White and W. Whiteley,
+The algebraic geometry of stresses in frameworks,
+\emph{SIAM J. Algebraic Discrete Methods} \textbf{4} (1983), 481--511.
 \end{thebibliography}
 \end{document}
+
+
