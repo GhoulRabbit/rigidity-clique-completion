@@ -1,21 +1,21 @@
 cff-version: 1.2.0
 message: "Please cite the preprint using the preferred citation."
-title: "General-position rigidity and clique completion in dimension four"
+title: "Rigidity closure and clique completion in all dimensions"
 authors:
   - family-names: Nie
     given-names: Zirun
     affiliation: "Qiuzhen College, Tsinghua University"
-version: "2.0"
+version: "3.0"
 date-released: "2026-12-26"
 repository-code: "https://github.com/GhoulRabbit/rigidity-clique-completion"
 url: "https://ghoulrabbit.github.io/rigidity-clique-completion/"
 preferred-citation:
   type: report
-  title: "General-position rigidity and clique completion in dimension four"
+  title: "Rigidity closure and clique completion in all dimensions"
   authors:
     - family-names: Nie
       given-names: Zirun
   year: 2026
   month: 12
-  version: "2.0"
-  url: "https://github.com/GhoulRabbit/rigidity-clique-completion/tree/v2.0"
+  version: "3.0"
+  url: "https://github.com/GhoulRabbit/rigidity-clique-completion/tree/v3.0"
