@@ -1,0 +1,7 @@
+edges 1 representatives (repeats allowed) 1
+edges 2 representatives (repeats allowed) 3
+edges 3 representatives (repeats allowed) 16
+edges 4 representatives (repeats allowed) 110
+edges 5 representatives (repeats allowed) 934
+edges 6 representatives (repeats allowed) 9372
+Counter({'path': 6986, 'triangle': 1347, 'wedge': 960, 'empty': 78, 'match': 1})
